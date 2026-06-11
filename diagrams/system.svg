@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1280" height="700" fill="#F4F1E8"/>
+  <rect width="14" height="700" fill="#0E9F86"/>
+
+  <text x="46" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#14223B">Trustline Onboarder · system architecture</text>
+  <text x="46" y="80" font-size="14.5" fill="#6B7588">Three layers, top to bottom: who calls it, what it is, and the Stellar primitives it stands on. Client-side, self-hostable, no proprietary backend.</text>
+  <line x1="46" y1="96" x2="1240" y2="96" stroke="#E4DFD0" stroke-width="2"/>
+
+  <!-- BAND A: integrators -->
+  <text x="92" y="170" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="1" fill="#0B6F5E" transform="rotate(-90 92 170)" text-anchor="middle">Integrators</text>
+  <g fill="none" stroke="#14223B" stroke-width="1.5">
+    <rect x="160" y="124" width="290" height="80" rx="3"/>
+    <rect x="555" y="124" width="290" height="80" rx="3"/>
+    <rect x="950" y="124" width="290" height="80" rx="3"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="305" y="160" font-size="16" fill="#14223B">Exchange / broker</text>
+    <text x="305" y="183" font-family="Menlo, 'Courier New', monospace" font-size="12" fill="#8A8472">MEXC withdrawal flow</text>
+    <text x="700" y="160" font-size="16" fill="#14223B">Wallet / dApp</text>
+    <text x="700" y="183" font-family="Menlo, 'Courier New', monospace" font-size="12" fill="#8A8472">Token Tails apps, xBull</text>
+    <text x="1095" y="160" font-size="16" fill="#14223B">Asset issuer</text>
+    <text x="1095" y="183" font-family="Menlo, 'Courier New', monospace" font-size="12" fill="#8A8472">regulated / RWA · MiCA</text>
+  </g>
+
+  <!-- flow A -> B -->
+  <defs>
+    <marker id="t" markerWidth="9" markerHeight="9" refX="4.5" refY="8" orient="auto"><path d="M0,0 L9,0 L4.5,8 z" fill="#0E9F86"/></marker>
+    <marker id="ts" markerWidth="9" markerHeight="9" refX="4.5" refY="8" orient="auto"><path d="M0,0 L9,0 L4.5,8 z" fill="#33405A"/></marker>
+  </defs>
+  <g stroke="#0E9F86" stroke-width="2" marker-end="url(#t)">
+    <line x1="305" y1="204" x2="305" y2="244"/>
+    <line x1="700" y1="204" x2="700" y2="244"/>
+    <line x1="1095" y1="204" x2="1095" y2="244"/>
+  </g>
+
+  <!-- BAND B: the onboarder (green-tinted band) -->
+  <rect x="150" y="250" width="1090" height="190" rx="6" fill="#EAF7F3"/>
+  <text x="92" y="345" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="1" fill="#0B6F5E" transform="rotate(-90 92 345)" text-anchor="middle">Trustline Onboarder</text>
+
+  <rect x="166" y="262" width="1058" height="56" rx="3" fill="#FFFFFF" stroke="#0E9F86" stroke-width="2"/>
+  <text x="184" y="286" font-size="15" fill="#0B6F5E">Onboarder SDK</text>
+  <text x="184" y="306" font-family="Menlo, 'Courier New', monospace" font-size="12" fill="#33405A">activate(assetList) · getActivationStatus() · authorizeTrustline(asset, account, {sponsor}) · builds and batches client-side</text>
+
+  <g fill="none" stroke="#14223B" stroke-width="1.5">
+    <rect x="166" y="332" width="338" height="96" rx="3"/>
+    <rect x="520" y="332" width="338" height="96" rx="3"/>
+    <rect x="874" y="332" width="350" height="96" rx="3"/>
+  </g>
+  <text x="184" y="364" font-size="15" fill="#14223B">"Welcome to Stellar" page</text>
+  <text x="184" y="388" font-size="12.5" fill="#6B7588">open-source recipient</text>
+  <text x="184" y="406" font-size="12.5" fill="#6B7588">activation UI</text>
+
+  <text x="538" y="364" font-size="15" fill="#14223B">Issuer Authorization Svc</text>
+  <text x="538" y="388" font-size="12.5" fill="#6B7588">thin, self-hostable; signs</text>
+  <text x="538" y="406" font-size="12.5" fill="#6B7588">sponsorship and trustline auth</text>
+
+  <circle cx="906" cy="366" r="13" fill="#0E9F86"/>
+  <text x="906" y="371" font-size="14" fill="#FFFFFF" text-anchor="middle">$</text>
+  <text x="932" y="364" font-size="15" fill="#14223B">Sponsor account</text>
+  <text x="892" y="392" font-size="12.5" fill="#6B7588">pays the 0.5 XLM per-trustline</text>
+  <text x="892" y="410" font-size="12.5" fill="#6B7588">reserve and the fee (fee-bump)</text>
+
+  <!-- flow B -> C -->
+  <g stroke="#33405A" stroke-width="2" marker-end="url(#ts)">
+    <line x1="265" y1="440" x2="265" y2="480"/>
+    <line x1="555" y1="440" x2="555" y2="480"/>
+    <line x1="845" y1="440" x2="845" y2="480"/>
+    <line x1="1135" y1="440" x2="1135" y2="480"/>
+  </g>
+
+  <!-- BAND C: stellar primitives -->
+  <text x="92" y="535" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="1" fill="#0B6F5E" transform="rotate(-90 92 535)" text-anchor="middle">Stellar network</text>
+  <g fill="none" stroke="#14223B" stroke-width="1.5">
+    <rect x="160" y="486" width="210" height="86" rx="3"/>
+    <rect x="450" y="486" width="210" height="86" rx="3"/>
+    <rect x="740" y="486" width="210" height="86" rx="3"/>
+    <rect x="1030" y="486" width="210" height="86" rx="3"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="265" y="520" font-size="14.5" fill="#14223B">SAC trustline create</text>
+    <text x="265" y="544" font-family="Menlo, 'Courier New', monospace" font-size="11.5" fill="#8A8472">CAP-73 · Protocol 26</text>
+    <text x="555" y="520" font-size="14.5" fill="#14223B">Sponsored reserves</text>
+    <text x="555" y="544" font-family="Menlo, 'Courier New', monospace" font-size="11.5" fill="#8A8472">CAP-33</text>
+    <text x="845" y="520" font-size="14.5" fill="#14223B">Claimable balances</text>
+    <text x="845" y="544" font-size="11.5" fill="#6B7588">fallback path</text>
+    <text x="1135" y="520" font-size="14.5" fill="#14223B">Horizon / Soroban RPC</text>
+    <text x="1135" y="544" font-size="11.5" fill="#6B7588">submit and read state</text>
+  </g>
+
+  <text x="46" y="624" font-size="12.5" fill="#6B7588">Keys are signed client-side or by the integrator's own issuer service; the Onboarder never custodies keys. Every integrator runs its own sponsor account.</text>
+</svg>
